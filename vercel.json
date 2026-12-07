@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/discover.js": { "maxDuration": 60 },
+    "api/inbox.js": { "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/discover?cron=1", "schedule": "0 11 * * *" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}
